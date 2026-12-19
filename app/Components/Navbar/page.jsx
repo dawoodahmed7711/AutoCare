@@ -1,7 +1,10 @@
+"use client";
 
+import { useState } from "react";
 import { Space_Grotesk } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { FaBars, FaTimes } from "react-icons/fa";
 
 
 const spaceGrotesk = Space_Grotesk({
@@ -9,15 +12,19 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["700"],
 });
 export default function Navbar() {
-
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links = [
+    ["Home", "/"],
+    ["Services", "/services"],
+    ["Contact", "/contact"],
+  ];
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/15 bg-slate-950/35 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-
-        {/* Logo */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
+          onClick={() => setMenuOpen(false)}
           className={`${spaceGrotesk.className} flex items-center gap-2 text-2xl font-bold tracking-tight text-white`}
         >
           <Image
@@ -32,14 +39,8 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Navigation Links */}
-        <div className="hidden md:flex gap-8 text-sm text-white">
-          {[
-            ["Home", "/"],
-            ["Services", "/services"],
-            ["Contact", "/contact"],
-            
-          ].map((item) => (
+        <div className="hidden gap-8 text-sm text-white md:flex">
+          {links.map((item) => (
             <Link
               key={item[0]}
               href={item[1]}
@@ -54,8 +55,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Buttons */}
-        <div className="flex gap-5 items-center">
+        <div className="hidden items-center gap-5 md:flex">
           <Link
             href="/Login"
             className="text-white transition duration-300 hover:text-[#c5f875]"
@@ -71,7 +71,49 @@ export default function Navbar() {
           </Link>
         </div>
 
+        <button
+          type="button"
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="user-mobile-navigation"
+          className="rounded p-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f34a] md:hidden"
+        >
+          {menuOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+        </button>
       </div>
+
+      {menuOpen && (
+        <div
+          id="user-mobile-navigation"
+          className="border-t border-white/15 bg-slate-950 px-6 py-4 text-white md:hidden"
+        >
+          <div className="flex flex-col gap-4">
+            {links.map(([label, href]) => (
+              <Link
+                key={label}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="transition-colors hover:text-[#c5f875]"
+              >
+                {label}
+              </Link>
+            ))}
+            <div className="flex gap-5 border-t border-white/15 pt-4">
+              <Link href="/Login" onClick={() => setMenuOpen(false)} className="hover:text-[#c5f875]">
+                Login
+              </Link>
+              <Link
+                href="/SignUp"
+                onClick={() => setMenuOpen(false)}
+                className="rounded bg-[#b8f34a] px-4 py-2 text-[#171a12]"
+              >
+                SignUp
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
