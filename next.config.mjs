@@ -1,10 +1,13 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+
   turbopack: {
+    root: process.cwd(),
+
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -15,3 +18,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
+

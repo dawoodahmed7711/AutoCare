@@ -1,5 +1,19 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Authentication setup
+
+The authentication API uses a signed JWT cookie. Add a private `TOKEN_SECRET` to
+`.env.local` before testing login or protected routes. Generate one locally with:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Add the generated value as `TOKEN_SECRET=...` in `.env.local`. Do not commit the
+secret. Email verification and password recovery also use the existing
+`MONGODB_URI`, `NEXT_PUBLIC_URL`, `EMAIL_FROM`, `USER_MAIL`, and `USER_PASS`
+environment variables.
+
 ## Getting Started
 
 First, run the development server:
