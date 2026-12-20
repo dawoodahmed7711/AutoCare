@@ -1,50 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AUTOCARE – Car Maintenance & Booking Platform 🚗
 
-## Authentication setup
+AUTOCARE is a modern car maintenance and service booking platform designed to make vehicle maintenance easier and more convenient. Users can manage their vehicles, explore maintenance services, and book appointments through a clean and user-friendly interface.
 
-The authentication API uses a signed JWT cookie. Add a private `TOKEN_SECRET` to
-`.env.local` before testing login or protected routes. Generate one locally with:
+The platform aims to provide a smooth digital experience for car owners, from managing their garage to exploring vehicle customization options.
 
-```powershell
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+## ✨ Features
+
+- Modern and responsive user interface
+- Car maintenance service listings
+- Online service booking system
+- My Garage – Manage your vehicles
+- User authentication
+- Personalized user dashboard
+- PPF Studio for exploring different paint protection film finishes
+- Backend API integration
+- MongoDB database integration
+- Admin dashboard for management
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- Next.js
+- React.js
+- JavaScript
+- Tailwind CSS
+- React Icons
+
+**Backend**
+- Next.js API Routes
+- Node.js
+- MongoDB
+- Mongoose
+
+**Authentication & Security**
+- JWT Authentication
+- HTTP-only Cookies
+- Protected Routes
+
+## 🎨 Design
+
+AUTOCARE follows a modern automotive-inspired design with a clean layout and an emerald green theme.
+
+**Color Palette:**
+- Emerald Green
+- White
+- Charcoal
+- Lime Accent (`#C5F875`)
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
 ```
 
-Add the generated value as `TOKEN_SECRET=...` in `.env.local`. Do not commit the
-secret. Email verification and password recovery also use the existing
-`MONGODB_URI`, `NEXT_PUBLIC_URL`, `EMAIL_FROM`, `USER_MAIL`, and `USER_PASS`
-environment variables.
+### 2. Navigate to the Project
 
-## Getting Started
+```bash
+cd AUTOCARE
+```
 
-First, run the development server:
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=1d
+```
+
+Add any other environment variables required by your project.
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open (https://autocare-nine-jade.vercel.app/) to explore the application.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🎯 Project Goals
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The main goal of AUTOCARE is to simplify car maintenance by bringing vehicle management, service exploration, and appointment booking into one platform.
 
-## Learn More
+This project also provides practical experience in full-stack development, database management, API integration, authentication, and building real-world web applications.
 
-To learn more about Next.js, take a look at the following resources:
+## 👨‍💻 Developer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Developed as a personal full-stack web development project.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Built with Next.js, React, and MongoDB.**
